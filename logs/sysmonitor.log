@@ -557,3 +557,164 @@
 [2026-11-13 10:33:57] [INFO] [SysMonitor.DBManager.prune_old_data]: Pruned 1 old system metrics and 0 old process snapshots
 [2026-11-13 10:33:57] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\HP\AppData\Local\Temp\tmpc76q2gcp\test_sysmonitor.db
 [2026-11-13 10:33:57] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\HP\AppData\Local\Temp\tmp48gy319o\test_sysmonitor.db
+[2026-11-14 14:49:05] [INFO] [SysMonitor.Phase1Verification.run_phase1_verification]: Starting Phase 1 verification on host machine
+[2026-11-14 14:49:17] [INFO] [SysMonitor.Phase1Verification.run_phase1_verification]: Phase 1 verification completed successfully with all assertions passing.
+[2026-11-14 14:49:31] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpix1xsxd9\test_alerts.db
+[2026-11-14 14:49:31] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-14 14:49:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Elevated CPU usage: 75.0% exceeds warning threshold of 70.0% (Observed: 75.0, Threshold: 70.0)
+[2026-11-14 14:49:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] Critical CPU saturation: 92.0% exceeds critical limit of 90.0% (Observed: 92.0, Threshold: 90.0)
+[2026-11-14 14:49:32] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpqfj8n1mh\test_alerts.db
+[2026-11-14 14:49:32] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-14 14:49:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 85.0% exceeds warning threshold of 80.0% (Observed: 85.0, Threshold: 80.0)
+[2026-11-14 14:49:32] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Cpu Percent spiked to 85.0, which is +37.00σ above recent baseline (11.0 ± 0.8)
+[2026-11-14 14:49:41] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-14 14:49:41] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-14 14:49:41] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-14 14:49:50] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.5% exceeds warning threshold of 85.0% (Observed: 91.5, Threshold: 85.0)
+[2026-11-14 14:49:50] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-14 14:49:50] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 0.2s)
+[2026-11-14 14:49:52] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-14 14:49:52] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-14 14:49:52] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-14 14:49:53] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmp12m_hrnb\test_sysmonitor.db
+[2026-11-14 14:49:55] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpo5tmp_n1\test_sysmonitor.db
+[2026-11-14 14:49:58] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpp0bmkyz7\test_sysmonitor.db
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmp19_0t9l5\test_sysmonitor.db
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] CPU utilization at 82% (Observed: 82.0, Threshold: 80.0)
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] RAM utilization at 96% (Observed: 96.0, Threshold: 95.0)
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmp2n0s8ycx\test_sysmonitor.db
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.prune_old_data]: Pruned 1 old system metrics and 0 old process snapshots
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpcifr8kkn\test_sysmonitor.db
+[2026-11-14 14:49:59] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpx5i_rsaw\test_sysmonitor.db
+[2026-11-14 14:50:16] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-14 14:50:16] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-14 14:50:16] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-14 14:50:35] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 94.7% exceeds warning threshold of 85.0% (Observed: 94.7, Threshold: 85.0)
+[2026-11-17 15:21:47] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-17 15:21:47] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-17 15:21:47] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-17 15:22:15] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] Critical RAM exhaustion: 96.9% exceeds critical limit of 95.0% (Observed: 96.9, Threshold: 95.0)
+[2026-11-19 03:56:28] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-19 03:56:28] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-19 03:56:28] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-19 03:56:39] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 86.6% exceeds warning threshold of 85.0% (Observed: 86.6, Threshold: 85.0)
+[2026-11-19 03:56:44] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-19 03:56:44] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 1.0s)
+[2026-11-19 03:57:01] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-19 03:57:01] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-19 03:57:02] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-19 10:03:10] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 87.7% exceeds warning threshold of 85.0% (Observed: 87.7, Threshold: 85.0)
+[2026-11-22 13:59:22] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 13:59:22] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 13:59:22] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 13:59:40] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] Critical RAM exhaustion: 97.3% exceeds critical limit of 95.0% (Observed: 97.3, Threshold: 95.0)
+[2026-11-22 14:10:41] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpxyxlkw3l\test_alerts.db
+[2026-11-22 14:10:41] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-22 14:10:41] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Elevated CPU usage: 75.0% exceeds warning threshold of 70.0% (Observed: 75.0, Threshold: 70.0)
+[2026-11-22 14:10:41] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] Critical CPU saturation: 92.0% exceeds critical limit of 90.0% (Observed: 92.0, Threshold: 90.0)
+[2026-11-22 14:10:41] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmprqp7x2sb\test_alerts.db
+[2026-11-22 14:10:41] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-22 14:10:41] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 85.0% exceeds warning threshold of 80.0% (Observed: 85.0, Threshold: 80.0)
+[2026-11-22 14:10:41] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Cpu Percent spiked to 85.0, which is +37.00σ above recent baseline (11.0 ± 0.8)
+[2026-11-22 14:10:50] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 14:10:50] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 14:10:50] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 14:10:58] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.8% exceeds warning threshold of 85.0% (Observed: 88.8, Threshold: 85.0)
+[2026-11-22 14:10:58] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-22 14:10:58] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 0.2s)
+[2026-11-22 14:10:59] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-22 14:10:59] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-22 14:10:59] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-22 14:11:00] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmphy_1y5x2\test_sysmonitor.db
+[2026-11-22 14:11:03] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpw4y0s8l8\test_sysmonitor.db
+[2026-11-22 14:11:06] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpt4golrgo\test_sysmonitor.db
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmprlnnrd98\test_sysmonitor.db
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] CPU utilization at 82% (Observed: 82.0, Threshold: 80.0)
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] RAM utilization at 96% (Observed: 96.0, Threshold: 95.0)
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpab0akqnj\test_sysmonitor.db
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.prune_old_data]: Pruned 1 old system metrics and 0 old process snapshots
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpyorw8qfj\test_sysmonitor.db
+[2026-11-22 14:11:07] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpyx6abqs3\test_sysmonitor.db
+[2026-11-22 14:17:08] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpzsq7m0m5\test_alerts.db
+[2026-11-22 14:17:08] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-22 14:17:08] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Elevated CPU usage: 75.0% exceeds warning threshold of 70.0% (Observed: 75.0, Threshold: 70.0)
+[2026-11-22 14:17:08] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] Critical CPU saturation: 92.0% exceeds critical limit of 90.0% (Observed: 92.0, Threshold: 90.0)
+[2026-11-22 14:17:08] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpbal6qidd\test_alerts.db
+[2026-11-22 14:17:08] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 10s
+[2026-11-22 14:17:08] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 85.0% exceeds warning threshold of 80.0% (Observed: 85.0, Threshold: 80.0)
+[2026-11-22 14:17:08] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Cpu Percent spiked to 85.0, which is +37.00σ above recent baseline (11.0 ± 0.8)
+[2026-11-22 14:17:15] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 14:17:15] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 14:17:15] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 14:17:25] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.3% exceeds warning threshold of 85.0% (Observed: 91.3, Threshold: 85.0)
+[2026-11-22 14:17:25] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-22 14:17:25] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 0.2s)
+[2026-11-22 14:17:26] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-22 14:17:27] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-22 14:17:27] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-22 14:17:28] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpw9g2zpry\test_sysmonitor.db
+[2026-11-22 14:17:29] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmps1dminnv\test_sysmonitor.db
+[2026-11-22 14:17:31] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpkj59tpr3\test_sysmonitor.db
+[2026-11-22 14:17:32] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpvmmjb5bb\test_sysmonitor.db
+[2026-11-22 14:17:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] CPU utilization at 82% (Observed: 82.0, Threshold: 80.0)
+[2026-11-22 14:17:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Critical] RAM utilization at 96% (Observed: 96.0, Threshold: 95.0)
+[2026-11-22 14:17:34] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpw7tketyt\test_sysmonitor.db
+[2026-11-22 14:17:35] [INFO] [SysMonitor.DBManager.prune_old_data]: Pruned 1 old system metrics and 0 old process snapshots
+[2026-11-22 14:17:36] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpy4niugmu\test_sysmonitor.db
+[2026-11-22 14:17:38] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\AppData\Local\Temp\tmpj5zfprfi\test_sysmonitor.db
+[2026-11-22 14:26:35] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 14:26:35] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 14:26:35] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 14:26:35] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 14:26:35] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 14:26:35] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 14:26:50] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 93.6% exceeds warning threshold of 85.0% (Observed: 93.6, Threshold: 85.0)
+[2026-11-22 14:26:50] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 93.6% exceeds warning threshold of 85.0% (Observed: 93.6, Threshold: 85.0)
+[2026-11-22 15:14:11] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.1% exceeds warning threshold of 85.0% (Observed: 88.1, Threshold: 85.0)
+[2026-11-22 15:14:11] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.1% exceeds warning threshold of 85.0% (Observed: 88.1, Threshold: 85.0)
+[2026-11-22 15:16:03] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-22 15:16:03] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 1.0s)
+[2026-11-22 15:16:03] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine background execution loop started.
+[2026-11-22 15:16:03] [INFO] [SysMonitor.MonitoringEngine.start]: MonitoringEngine background thread started (interval: 1.0s)
+[2026-11-22 15:16:04] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.5% exceeds warning threshold of 85.0% (Observed: 91.5, Threshold: 85.0)
+[2026-11-22 15:16:04] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.5% exceeds warning threshold of 85.0% (Observed: 91.5, Threshold: 85.0)
+[2026-11-22 15:16:59] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Download Speed spiked to 666777.2, which is +3.63σ above recent baseline (131441.6 ± 147290.7)
+[2026-11-22 15:16:59] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Download Speed spiked to 666777.2, which is +3.63σ above recent baseline (131441.6 ± 147290.7)
+[2026-11-22 15:17:00] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Download Speed spiked to 666777.2, which is +3.63σ above recent baseline (131441.6 ± 147290.7) (Observed: 666777.2, Threshold: 2.5)
+[2026-11-22 15:17:00] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Download Speed spiked to 666777.2, which is +3.63σ above recent baseline (131441.6 ± 147290.7) (Observed: 666777.2, Threshold: 2.5)
+[2026-11-22 15:17:02] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Read Bytes Per Sec spiked to 35186757.2, which is +4.16σ above recent baseline (2623015.8 ± 7833266.5)
+[2026-11-22 15:17:02] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Read Bytes Per Sec spiked to 35186757.2, which is +4.16σ above recent baseline (2623015.8 ± 7833266.5)
+[2026-11-22 15:17:02] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Read Bytes Per Sec spiked to 35186757.2, which is +4.16σ above recent baseline (2623015.8 ± 7833266.5) (Observed: 35186757.2, Threshold: 2.5)
+[2026-11-22 15:17:02] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Read Bytes Per Sec spiked to 35186757.2, which is +4.16σ above recent baseline (2623015.8 ± 7833266.5) (Observed: 35186757.2, Threshold: 2.5)
+[2026-11-22 15:17:03] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.5% exceeds warning threshold of 85.0% (Observed: 91.5, Threshold: 85.0)
+[2026-11-22 15:17:03] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.5% exceeds warning threshold of 85.0% (Observed: 91.5, Threshold: 85.0)
+[2026-11-22 15:17:04] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Cpu Percent spiked to 78.0, which is +4.58σ above recent baseline (25.4 ± 11.5)
+[2026-11-22 15:17:04] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Cpu Percent spiked to 78.0, which is +4.58σ above recent baseline (25.4 ± 11.5)
+[2026-11-22 15:17:05] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Cpu Percent spiked to 78.0, which is +4.58σ above recent baseline (25.4 ± 11.5) (Observed: 78.0, Threshold: 2.5)
+[2026-11-22 15:17:05] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Cpu Percent spiked to 78.0, which is +4.58σ above recent baseline (25.4 ± 11.5) (Observed: 78.0, Threshold: 2.5)
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine.stop]: Stopping MonitoringEngine background thread...
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine._run_loop]: MonitoringEngine loop terminated cleanly.
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-22 15:17:06] [INFO] [SysMonitor.MonitoringEngine.stop]: MonitoringEngine background thread stopped successfully.
+[2026-11-22 15:20:52] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.8% exceeds warning threshold of 85.0% (Observed: 91.8, Threshold: 85.0)
+[2026-11-22 15:20:52] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.8% exceeds warning threshold of 85.0% (Observed: 91.8, Threshold: 85.0)
+[2026-11-22 15:20:52] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Read Bytes Per Sec spiked to 22209960.7, which is +3.59σ above recent baseline (2152209.3 ± 5580262.3)
+[2026-11-22 15:20:52] [INFO] [SysMonitor.AnomalyDetector.evaluate_metric]: Statistical Anomaly Detected: Read Bytes Per Sec spiked to 22209960.7, which is +3.59σ above recent baseline (2152209.3 ± 5580262.3)
+[2026-11-22 15:20:52] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Read Bytes Per Sec spiked to 22209960.7, which is +3.59σ above recent baseline (2152209.3 ± 5580262.3) (Observed: 22209960.7, Threshold: 2.5)
+[2026-11-22 15:20:52] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Statistical Anomaly: Read Bytes Per Sec spiked to 22209960.7, which is +3.59σ above recent baseline (2152209.3 ± 5580262.3) (Observed: 22209960.7, Threshold: 2.5)
+[2026-11-22 15:23:37] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 15:23:37] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 15:23:37] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 15:23:50] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] Elevated CPU usage: 81.3% exceeds warning threshold of 80.0% (Observed: 81.3, Threshold: 80.0)
+[2026-11-22 15:31:55] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.0% exceeds warning threshold of 85.0% (Observed: 88.0, Threshold: 85.0)
+[2026-11-22 15:38:09] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 90.8% exceeds warning threshold of 85.0% (Observed: 90.8, Threshold: 85.0)
+[2026-11-22 15:39:36] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.2% exceeds warning threshold of 85.0% (Observed: 88.2, Threshold: 85.0)
+[2026-11-22 15:41:32] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.8% exceeds warning threshold of 85.0% (Observed: 88.8, Threshold: 85.0)
+[2026-11-22 15:43:17] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 88.8% exceeds warning threshold of 85.0% (Observed: 88.8, Threshold: 85.0)
+[2026-11-22 15:44:41] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 89.5% exceeds warning threshold of 85.0% (Observed: 89.5, Threshold: 85.0)
+[2026-11-22 15:47:11] [INFO] [SysMonitor.DBManager.__init__]: DatabaseManager initialized with database: C:\Users\Dell\SysMonitor\data\sysmonitor.db
+[2026-11-22 15:47:11] [INFO] [SysMonitor.AlertManager.__init__]: AlertManager initialized with cooldown 60s
+[2026-11-22 15:47:11] [INFO] [SysMonitor.MonitoringEngine.__init__]: MonitoringEngine initialized (Sampling: 1.0s, Process Interval: 2.0s, Buffer: 120)
+[2026-11-22 15:47:26] [INFO] [SysMonitor.DBManager.insert_alert_event]: Alert persisted: [Warning] High RAM usage: 91.0% exceeds warning threshold of 85.0% (Observed: 91.0, Threshold: 85.0)

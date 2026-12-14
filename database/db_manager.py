@@ -3,13 +3,17 @@ SysMonitor Thread-Safe Database Manager (SQLite)
 Manages persistent storage, parameterized queries, historical range retrieval,
 alert tracking, automated data pruning, and CSV exports.
 """
+
 from datetime import datetime, timedelta
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
+
 import pandas as pd
+
 from config.settings import DB_PATH, HISTORY_RETENTION_DAYS, PROCESS_SNAPSHOT_RETENTION_HOURS
 from utils.logger import get_logger
 
@@ -60,9 +64,10 @@ class DatabaseManager:
             schema_sql = f.read()
 
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 conn.executescript(schema_sql)
                 conn.commit()
+
         logger.debug("Database schema initialized and verified.")
 
     # --- System Metrics Persistence ---
@@ -77,6 +82,7 @@ class DatabaseManager:
             upload_speed, download_speed
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """
+
         params = (
             m.get("timestamp", time.time()),
             float(m.get("cpu_percent", 0.0)),
@@ -95,12 +101,16 @@ class DatabaseManager:
         )
 
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 cursor = conn.execute(query, params)
                 conn.commit()
                 return cursor.lastrowid
 
-    def insert_process_snapshots(self, timestamp: float, processes: List[Dict[str, Any]]) -> int:
+    def insert_process_snapshots(
+        self,
+        timestamp: float,
+        processes: List[Dict[str, Any]]
+    ) -> int:
         """Batch inserts process snapshots (typically top consumers)."""
         if not processes:
             return 0
@@ -111,6 +121,7 @@ class DatabaseManager:
             memory_usage, num_threads, process_status
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """
+
         rows = [
             (
                 timestamp,
@@ -126,7 +137,7 @@ class DatabaseManager:
         ]
 
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 conn.executemany(query, rows)
                 conn.commit()
                 return len(rows)
@@ -147,6 +158,7 @@ class DatabaseManager:
             observed_value, threshold_value, acknowledged
         ) VALUES (?, ?, ?, ?, ?, ?, 0)
         """
+
         params = (
             timestamp or time.time(),
             resource_type,
@@ -157,11 +169,15 @@ class DatabaseManager:
         )
 
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 cursor = conn.execute(query, params)
                 conn.commit()
-                logger.info("Alert persisted: [%s] %s (Observed: %.1f, Threshold: %.1f)",
-                            severity, message, observed_value, threshold_value)
+
+                logger.info(
+                    "Alert persisted: [%s] %s (Observed: %.1f, Threshold: %.1f)",
+                    severity, message, observed_value, threshold_value
+                )
+
                 return cursor.lastrowid
 
     # --- Query API ---
@@ -173,7 +189,8 @@ class DatabaseManager:
         limit: Optional[int] = 5000,
     ) -> pd.DataFrame:
         """
-        Retrieves historical system metrics within an epoch time window as a Pandas DataFrame.
+        Retrieves historical system metrics within an epoch time window
+        as a Pandas DataFrame.
         """
         clauses = []
         params: List[Any] = []
@@ -181,6 +198,7 @@ class DatabaseManager:
         if start_time is not None:
             clauses.append("timestamp >= ?")
             params.append(start_time)
+
         if end_time is not None:
             clauses.append("timestamp <= ?")
             params.append(end_time)
@@ -195,11 +213,12 @@ class DatabaseManager:
         {limit_str}
         """
 
-        with self._get_connection() as conn:
+        with closing(self._get_connection()) as conn, conn:
             df = pd.read_sql_query(query, conn, params=params)
 
         if not df.empty and "timestamp" in df.columns:
             df["datetime"] = pd.to_datetime(df["timestamp"], unit="s")
+
         return df
 
     def get_recent_metrics_df(self, limit: int = 120) -> pd.DataFrame:
@@ -211,11 +230,13 @@ class DatabaseManager:
             LIMIT {limit}
         ) ORDER BY timestamp ASC
         """
-        with self._get_connection() as conn:
+
+        with closing(self._get_connection()) as conn, conn:
             df = pd.read_sql_query(query, conn)
 
         if not df.empty and "timestamp" in df.columns:
             df["datetime"] = pd.to_datetime(df["timestamp"], unit="s")
+
         return df
 
     def get_alerts(
@@ -225,31 +246,36 @@ class DatabaseManager:
     ) -> pd.DataFrame:
         """Retrieves system alert events."""
         where_clause = "WHERE acknowledged = 0" if unacknowledged_only else ""
+
         query = f"""
         SELECT * FROM alert_events
         {where_clause}
         ORDER BY timestamp DESC
         LIMIT {limit}
         """
-        with self._get_connection() as conn:
+
+        with closing(self._get_connection()) as conn, conn:
             df = pd.read_sql_query(query, conn)
 
         if not df.empty and "timestamp" in df.columns:
             df["datetime"] = pd.to_datetime(df["timestamp"], unit="s")
+
         return df
 
     def get_unacknowledged_alert_count(self) -> int:
         """Counts pending unacknowledged alerts."""
         query = "SELECT COUNT(*) as count FROM alert_events WHERE acknowledged = 0"
-        with self._get_connection() as conn:
+
+        with closing(self._get_connection()) as conn, conn:
             row = conn.execute(query).fetchone()
             return int(row["count"]) if row else 0
 
     def acknowledge_alert(self, alert_id: int) -> bool:
         """Marks a specific alert as acknowledged."""
         query = "UPDATE alert_events SET acknowledged = 1 WHERE id = ?"
+
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 cursor = conn.execute(query, (alert_id,))
                 conn.commit()
                 return cursor.rowcount > 0
@@ -257,8 +283,9 @@ class DatabaseManager:
     def acknowledge_all_alerts(self) -> int:
         """Marks all unacknowledged alerts as acknowledged."""
         query = "UPDATE alert_events SET acknowledged = 1 WHERE acknowledged = 0"
+
         with self._write_lock:
-            with self._get_connection() as conn:
+            with closing(self._get_connection()) as conn, conn:
                 cursor = conn.execute(query)
                 conn.commit()
                 return cursor.rowcount
@@ -271,7 +298,8 @@ class DatabaseManager:
         process_retention_hours: int = PROCESS_SNAPSHOT_RETENTION_HOURS,
     ) -> Dict[str, int]:
         """
-        Purges historical metric and process snapshot records older than retention policies.
+        Purges historical metric and process snapshot records older
+        than retention policies.
         Prevents unbounded database growth.
         """
         now = time.time()
@@ -279,22 +307,37 @@ class DatabaseManager:
         process_cutoff = now - (process_retention_hours * 3600)
 
         with self._write_lock:
-            with self._get_connection() as conn:
-                c1 = conn.execute("DELETE FROM system_metrics WHERE timestamp < ?", (metrics_cutoff,))
-                c2 = conn.execute("DELETE FROM process_snapshots WHERE timestamp < ?", (process_cutoff,))
+            with closing(self._get_connection()) as conn, conn:
+                c1 = conn.execute(
+                    "DELETE FROM system_metrics WHERE timestamp < ?",
+                    (metrics_cutoff,)
+                )
+
+                c2 = conn.execute(
+                    "DELETE FROM process_snapshots WHERE timestamp < ?",
+                    (process_cutoff,)
+                )
+
                 conn.commit()
                 deleted_metrics = c1.rowcount
                 deleted_procs = c2.rowcount
 
-        logger.info("Pruned %d old system metrics and %d old process snapshots", deleted_metrics, deleted_procs)
-        return {"pruned_metrics": deleted_metrics, "pruned_processes": deleted_procs}
+        logger.info(
+            "Pruned %d old system metrics and %d old process snapshots",
+            deleted_metrics, deleted_procs
+        )
+
+        return {
+            "pruned_metrics": deleted_metrics,
+            "pruned_processes": deleted_procs
+        }
 
     # --- Export Utilities ---
 
     def format_metrics_for_export(self, df: pd.DataFrame) -> pd.DataFrame:
         """
-        Transforms raw database metric records into an intuitive, human-readable
-        report with clear column units, preventing scientific notation in Excel.
+        Transforms raw database metric records into a human-readable
+        report with clear column units.
         """
         if df.empty:
             return df
@@ -303,43 +346,69 @@ class DatabaseManager:
 
         # Readable Timestamp
         if "timestamp" in df.columns:
-            export_df["Timestamp"] = pd.to_datetime(df["timestamp"], unit="s").dt.strftime("%Y-%m-%d %H:%M:%S")
+            export_df["Timestamp"] = pd.to_datetime(
+                df["timestamp"], unit="s"
+            ).dt.strftime("%Y-%m-%d %H:%M:%S")
+
         elif "datetime" in df.columns:
-            export_df["Timestamp"] = pd.to_datetime(df["datetime"]).dt.strftime("%Y-%m-%d %H:%M:%S")
+            export_df["Timestamp"] = pd.to_datetime(
+                df["datetime"]
+            ).dt.strftime("%Y-%m-%d %H:%M:%S")
 
         # CPU
         if "cpu_percent" in df.columns:
             export_df["CPU Usage (%)"] = df["cpu_percent"].round(1)
 
-        # RAM in GB
+        # RAM
         if "memory_percent" in df.columns:
             export_df["RAM Usage (%)"] = df["memory_percent"].round(1)
+
         if "memory_used" in df.columns:
-            export_df["RAM Used (GB)"] = (df["memory_used"] / (1024**3)).round(2)
+            export_df["RAM Used (GB)"] = (
+                df["memory_used"] / (1024**3)
+            ).round(2)
+
         if "memory_available" in df.columns:
-            export_df["RAM Available (GB)"] = (df["memory_available"] / (1024**3)).round(2)
+            export_df["RAM Available (GB)"] = (
+                df["memory_available"] / (1024**3)
+            ).round(2)
 
         # Storage
         if "disk_percent" in df.columns:
             export_df["Disk Storage Used (%)"] = df["disk_percent"].round(1)
 
-        # Disk I/O Rates (MB/s)
+        # Disk I/O Rates
         if "read_bytes_per_sec" in df.columns:
-            export_df["Disk Read (MB/s)"] = (df["read_bytes_per_sec"] / (1024**2)).round(2)
+            export_df["Disk Read (MB/s)"] = (
+                df["read_bytes_per_sec"] / (1024**2)
+            ).round(2)
+
         if "write_bytes_per_sec" in df.columns:
-            export_df["Disk Write (MB/s)"] = (df["write_bytes_per_sec"] / (1024**2)).round(2)
+            export_df["Disk Write (MB/s)"] = (
+                df["write_bytes_per_sec"] / (1024**2)
+            ).round(2)
 
-        # Network Throughput (KB/s)
+        # Network Throughput
         if "download_speed" in df.columns:
-            export_df["Download Speed (KB/s)"] = (df["download_speed"] / 1024.0).round(2)
-        if "upload_speed" in df.columns:
-            export_df["Upload Speed (KB/s)"] = (df["upload_speed"] / 1024.0).round(2)
+            export_df["Download Speed (KB/s)"] = (
+                df["download_speed"] / 1024.0
+            ).round(2)
 
-        # Total Network Volume (MB)
+        if "upload_speed" in df.columns:
+            export_df["Upload Speed (KB/s)"] = (
+                df["upload_speed"] / 1024.0
+            ).round(2)
+
+        # Total Network Volume
         if "network_received_bytes" in df.columns:
-            export_df["Total Net Recv (MB)"] = (df["network_received_bytes"] / (1024**2)).round(2)
+            export_df["Total Net Recv (MB)"] = (
+                df["network_received_bytes"] / (1024**2)
+            ).round(2)
+
         if "network_sent_bytes" in df.columns:
-            export_df["Total Net Sent (MB)"] = (df["network_sent_bytes"] / (1024**2)).round(2)
+            export_df["Total Net Sent (MB)"] = (
+                df["network_sent_bytes"] / (1024**2)
+            ).round(2)
 
         return export_df
 
@@ -350,25 +419,37 @@ class DatabaseManager:
     ) -> str:
         """Exports human-readable historical metrics to CSV formatted text."""
         df = self.get_metrics_range(start_time, end_time, limit=None)
+
         if df.empty:
             return ""
+
         formatted_df = self.format_metrics_for_export(df)
         return formatted_df.to_csv(index=False)
 
     def export_alerts_csv(self) -> str:
         """Exports all alerts to a human-readable CSV formatted text."""
         df = self.get_alerts(limit=5000)
+
         if df.empty:
             return ""
-        
+
         export_df = pd.DataFrame()
+
         export_df["Alert ID"] = df["id"]
-        export_df["Timestamp"] = pd.to_datetime(df["timestamp"], unit="s").dt.strftime("%Y-%m-%d %H:%M:%S")
+
+        export_df["Timestamp"] = pd.to_datetime(
+            df["timestamp"], unit="s"
+        ).dt.strftime("%Y-%m-%d %H:%M:%S")
+
         export_df["Severity"] = df["severity"]
         export_df["Resource"] = df["resource_type"]
         export_df["Message"] = df["message"]
+
         export_df["Observed Value"] = df["observed_value"].round(1)
         export_df["Threshold Limit"] = df["threshold_value"].round(1)
-        export_df["Status"] = df["acknowledged"].apply(lambda a: "Acknowledged" if a else "Active")
+
+        export_df["Status"] = df["acknowledged"].apply(
+            lambda a: "Acknowledged" if a else "Active"
+        )
 
         return export_df.to_csv(index=False)
